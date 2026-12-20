@@ -43,7 +43,7 @@ with sync_playwright() as p,tempfile.TemporaryDirectory() as profile:
         button('Preview '+kind+' test').click()
         button('Post to LinkedIn').wait_for()
         assert page.locator('#card').is_visible()==(kind=='image')
-        assert 'test' in page.locator('#copy').input_value()
+        assert page.locator('#copy').input_value().startswith('Testing '+kind)
         count=len(posts)
         button('Post to LinkedIn').click()
         page.wait_for_function("() => [...document.querySelectorAll('#account button')].some(b=>b.textContent==='Post to LinkedIn' && !b.disabled)")
