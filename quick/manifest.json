@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "LinkeCode",
+  "version": "0.3.1",
+  "minimum_chrome_version": "121",
+  "description": "Test a LinkedIn post with first-degree connections after confirming the account and caption.",
+  "permissions": [
+    "storage",
+    "identity"
+  ],
+  "icons": {
+    "16": "assets/16.png",
+    "32": "assets/32.png",
+    "48": "assets/48.png",
+    "128": "assets/128.png"
+  },
+  "action": {
+    "default_title": "Open LinkeCode"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "options_page": "options.html",
+  "version_name": "0.3.1 \u00b7 Connections-only test",
+  "host_permissions": [
+    "https://test.invalid/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://*.licdn.com; connect-src https://test.invalid; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+  }
+}

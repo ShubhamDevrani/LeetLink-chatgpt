@@ -1,4 +1,4 @@
-name: LeetLink release checks
+name: LinkeCode isolated publishing checks
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -22,12 +22,4 @@ jobs:
           chrome-version: stable
       - run: echo "CHROMIUM=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
       - run: '"$CHROMIUM" --version'
-      - run: python tests/browser.py
-      - name: Verify packaged offline extension
-        if: always()
-        run: python tests/browser.py --offline
-      - run: cd unpacked && zip -r ../LeetLink-Offline.zip .
-      - uses: actions/upload-artifact@v4
-        with:
-          name: LeetLink-tested-build
-          path: LeetLink-Offline.zip
+      - run: python tests/quick_ci.py

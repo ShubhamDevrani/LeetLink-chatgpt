@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LinkeCode · Studio</title><link rel="stylesheet" href="style.css"></head>
+<body><header><nav><a href="#home" class="brand"><img src="assets/48.png" width="34" alt="">LinkeCode</a><a href="#home">Activity</a><a href="#settings">Settings</a><a class="primary" href="#new">＋ New result</a></nav></header>
+<main>
+<section id="home" hidden>
+<div class="bar"><div><small>YOUR WORKSPACE</small><h1>Activity</h1></div><span class="pill" id="status"></span></div>
+<div id="stats"></div><p id="counts"></p><p id="published"></p>
+<div class="bar"><h2>Recent results</h2><select id="filter" aria-label="Activity filter"><option value="">All results</option><option value="DRAFT">Drafts</option><option value="SKIPPED">Skipped</option><option value="PREVIEW_READY">Ready</option></select></div>
+<div class="panel" id="history"></div>
+<p id="scope"></p>
+</section>
+<section id="new" hidden class="narrow">
+<small>NEW RESULT</small><h1>What did you solve?</h1><p>Enter your accepted result. Leave any unknown details blank.</p>
+<details class="panel"><summary>Paste a result to fill the form</summary>
+<p>Paste your title and performance lines only. Leave out code and personal details. Check the numbers before continuing.</p>
+<textarea id="paste" aria-label="Result text" rows="5" maxlength="6000" placeholder="1. Two Sum&#10;Easy&#10;Python3&#10;Runtime 1 ms Beats 95%&#10;Memory 18 MB"></textarea>
+<button id="parse">Fill result fields</button></details>
+<form id="entry" class="panel grid">
+<label>Problem number<input name="number" inputmode="numeric" pattern="[0-9]{1,10}" placeholder="1"></label>
+<label>Difficulty<select name="difficulty"><option value="">Unknown</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+<label class="wide">Problem title<input required maxlength="120" name="title" pattern=".*\S.*" placeholder="Two Sum"></label>
+<label class="wide">Language<input name="language" maxlength="32" placeholder="Python 3"></label>
+<label>Runtime (ms)<input name="runtime" type="number" min="0" max="999999" step="any"></label><label>Runtime beats (%)<input name="runtimePct" type="number" min="0" max="100" step="any"></label>
+<label>Memory (MB)<input name="memory" type="number" min="0" max="999999" step="any"></label><label>Memory beats (%)<input name="memoryPct" type="number" min="0" max="100" step="any"></label>
+<button class="primary wide">Create preview →</button></form></section>
+<section id="editor" hidden>
+<small id="meta"></small><h1 id="heading"></h1><p id="detail"></p>
+<div class="columns"><div class="panel">
+<div class="bar"><h2>Caption</h2><select id="tone" aria-label="Tone"></select></div>
+<textarea id="copy" maxlength="3000" rows="12" aria-label="Caption"></textarea>
+<div class="bar"><div><button id="undo" hidden>Undo</button> <button id="regen">↻ Regenerate</button> <button id="reset">Reset</button></div><small id="counter"></small></div>
+<label>Hashtags<input id="tags" maxlength="300"></label>
+<div class="actions"><button id="save" class="primary">Save draft</button><button id="skip">Skip</button><a id="back" target="_blank" rel="noopener noreferrer">LeetCode ↗</a></div>
+</div>
+<div><div class="panel"><div class="bar"><h2>Post image</h2><span class="pill" id="kind"></span></div>
+<canvas id="card" aria-label="Result image preview"></canvas>
+<div id="crop" hidden><label>Zoom<input id="zoom" type="range" min="1" max="4" step=".01" value="1"></label><label>Horizontal<input id="x" type="range" min="0" max="1" value=".5" step=".01"></label><label>Vertical<input id="y" type="range" min="0" max="1" value=".5" step=".01"></label></div>
+<div class="actions"><button id="replace">Choose image</button><input type="file" accept="image/png,image/jpeg,image/webp" id="file" hidden><button id="restore">Use card</button><button id="remove">Text only</button></div>
+<p>Drafts save your caption, tone, tags and text-only choice. Custom images are temporary. Check your crop for private details before sharing.</p></div>
+<div class="panel"><h2>Share on LinkedIn</h2><div id="account"></div>
+<div class="actions"><button id="clipboard" class="primary">Copy caption</button><button id="download">Download JPG</button><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/feed/">Open feed ↗</a></div>
+<p>Copy and download are for manual sharing. If you already used Post to LinkedIn, check your profile before doing anything else.</p></div></div></div>
+</section>
+<section id="settings" class="narrow" hidden>
+<small>WORKSPACE</small><h1>Settings</h1>
+<div class="panel"><h2>LinkedIn</h2><p>Test mode · Only the selected member can share. Each post requires confirmation and is visible to first-degree connections.</p><div id="connection"></div></div><form id="preferences">
+<div class="panel"><h2>General</h2><div id="tracking">
+<label><input type="checkbox" name="paused"> Pause automatic tracking</label>
+<label id="detectLabel"><input type="checkbox" name="detect"> Detect submissions on authorized pages</label>
+<label><input type="checkbox" name="notify"> Show result notifications</label>
+<label><input type="checkbox" name="milestones"> Include milestone captions</label>
+</div><label>Appearance<select name="theme"><option>System</option><option>Light</option><option>Dark</option></select></label>
+</div><div class="panel"><h2>Writing</h2><label>Default tone<select name="tone" id="defaultTone"></select></label>
+<label>Default hashtags<input name="tags" maxlength="300"></label>
+<label>Custom template<textarea name="template" rows="4" maxlength="1200" placeholder="Leave blank for automatic captions"></textarea></label>
+<p>Use {opening}, {problem}, {stats}, {hashtags} and {milestone}.</p></div>
+<div class="panel"><h2>Images</h2><label><input type="checkbox" name="square"> Square crop instead of landscape</label>
+<label><input type="checkbox" name="lightCard"> Light result card</label><label><input type="checkbox" name="hideStats"> Hide performance on card</label><label><input type="checkbox" name="hideDifficulty"> Hide difficulty on card</label>
+<label>JPEG quality<select name="quality"><option value=".92">High</option><option value=".8">Balanced</option><option value=".65">Compact</option></select></label></div>
+<div class="panel"><h2>Privacy</h2><label>Keep up to 500 results for<select name="days"><option>7</option><option>30</option><option>90</option><option>365</option></select></label><p>Expired results are removed on the next storage request. Shortening retention can delete results immediately.</p><div class="actions"><button type="button" id="export">Export history</button><button type="button" id="clear">Clear history</button><button type="button" id="erase">Erase local data</button></div></div>
+<button class="primary">Save settings</button></form>
+</section>
+</main><aside id="notice" role="status" hidden></aside><script type="module" src="app.js"></script></body></html>
