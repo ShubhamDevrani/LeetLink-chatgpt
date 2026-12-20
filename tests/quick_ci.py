@@ -33,19 +33,22 @@ with sync_playwright() as p,tempfile.TemporaryDirectory() as profile:
     enabled=True
     page.reload()
     def button(name):return page.get_by_role('button',name=name,exact=True)
+    dialogs=[]
+    def handle(d):
+        dialogs.append(d.message)
+        if len(dialogs)%2==1:d.dismiss()
+        else:d.accept()
+    page.on('dialog',handle)
     for kind in ['text','image']:
         button('Preview '+kind+' test').click()
         button('Post to LinkedIn').wait_for()
         assert page.locator('#card').is_visible()==(kind=='image')
         assert 'test' in page.locator('#copy').input_value()
         count=len(posts)
-        page.once('dialog',lambda d:d.dismiss())
         button('Post to LinkedIn').click()
-        assert len(posts)==count
-        def approve(d):
-            assert 'first-degree connections' in d.message and 'Test Member' in d.message
-            d.accept()
-        page.once('dialog',approve)
+        page.wait_for_function("() => [...document.querySelectorAll('#account button')].some(b=>b.textContent==='Post to LinkedIn' && !b.disabled)")
+        assert len(posts)==count and len(dialogs)==2*count+1
+        assert 'first-degree connections' in dialogs[-1] and 'Test Member' in dialogs[-1]
         button('Post to LinkedIn').click()
         page.get_by_text('Published ·',exact=False).wait_for()
         assert len(posts)==count+1
